@@ -537,23 +537,21 @@ def add_review(request, product_id):
         product=product
     ).exists()
     
-    # Check if review already exists
-    review, created = Review.objects.get_or_create(
-        product=product,
-        user=request.user,
-        defaults={'is_verified': has_purchased}
-    )
+    # If a review already exists, we edit it; otherwise we create a new one
+    existing_review = Review.objects.filter(product=product, user=request.user).first()
     
     if request.method == 'POST':
-        form = ReviewForm(request.POST, instance=review)
+        form = ReviewForm(request.POST, instance=existing_review)
         if form.is_valid():
             review = form.save(commit=False)
+            review.product = product
+            review.user = request.user
             review.is_verified = has_purchased
             review.save()
             messages.success(request, 'Review submitted successfully!')
             return redirect('product_detail', product_id=product_id)
     else:
-        form = ReviewForm(instance=review)
+        form = ReviewForm(instance=existing_review)
     
     return render(request, 'ecommerce/review_form.html', {
         'form': form,
