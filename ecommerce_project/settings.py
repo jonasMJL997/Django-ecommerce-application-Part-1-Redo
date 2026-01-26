@@ -80,13 +80,6 @@ DATABASES = {
     }
 }
 
-# SQLite configuration (optional, for easier local testing)
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': BASE_DIR / 'db.sqlite3',
-#     }
-# }
 
 
 # Custom User Model
